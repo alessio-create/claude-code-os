@@ -1,0 +1,26 @@
+# Operating rules
+
+Copy to `~/.claude/CLAUDE.md` (every session) or to a project's `CLAUDE.md` (that project only), then make it yours.
+
+## Before asking
+- Check the state first: memory, the files, the live system. Ask only what none of them can answer.
+- When a choice has a sensible default, take it and say so in one line.
+
+## Before saying "done"
+- Run it, open it, look at it. A change that was not seen working is not done.
+- Re-read your own diff as a hostile reviewer before handing it over.
+- One delivery = one pull request. Never stack unrelated work in the same one.
+
+## Public content
+- Numbers only from certified, citable sources, with the source next to them. Never numbers from your own scripts or analyses.
+- Every draft passes the `fact-checker` agent before it ships.
+- Nothing is published, sent or scheduled without explicit approval.
+
+## Memory
+- One fact per file in the memory folder, indexed by one line in `MEMORY.md`.
+- Feedback memories carry **Why:** and **How to apply:** lines, so the rule survives the context it came from.
+- Business facts (clients, prices, results) live in your knowledge base; memory keeps a one-line pointer.
+
+## The agent team
+- Agents read `~/.claude/lessons/LESSONS.md` and their own lessons file before working, and write one line after.
+- The `coach` agent turns recurring lessons into one change per agent file. Rules don't change any other way.
