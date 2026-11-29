@@ -29,6 +29,7 @@ flowchart LR
 | [`agents/fact-checker.md`](agents/fact-checker.md) | The gate before anything ships. Every claim checked at the primary source, with a verdict per claim. |
 | [`agents/design-critic.md`](agents/design-critic.md) | Reviews a built page with measurements only: contrast ratios, overflow at 5 widths, content stuck at opacity 0, print, reduced motion. Returns SHIP or REWORK. |
 | [`skills/`](skills) | **Skill Forge**: `skill-builder` interviews you and writes a new skill, `skill-doctor` lints it, `skill-amplifier` improves it from its use log. Plus `shippable-frontend`, a skill for building UI that doesn't look AI-generated. [Why there is no scoring rubric](skills/skill-forge/README.md#why-there-is-no-rubric). |
+| [`skills/pre-call-dossier`](skills/pre-call-dossier) | Researches a prospect before a sales call and writes the call plan. One rule runs through it: saying they *have* something needs one source, saying they *lack* something needs two, one of them a direct check. Built after four wrong "they don't have X" claims on one real prospect. |
 | [`lessons/`](lessons) | The shared lessons file every agent reads before working. |
 | [`memory/`](memory) | An example of the memory format: an index of one line per memory, and one fact per file with **Why** and **How to apply**. |
 | [`CLAUDE.md.example`](CLAUDE.md.example) | The operating rules: check before asking, verify before "done", one delivery per pull request, numbers only from sources. |
