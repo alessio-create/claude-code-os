@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "matcher": "compact", "hooks": [{ "type": "command", "command": "node \"$HOME/.claude/hooks/worklog.js\" rehydrate", "timeout": 10 }] },
+      { "matcher": "startup|clear", "hooks": [{ "type": "command", "command": "node \"$HOME/.claude/hooks/briefing.js\"", "timeout": 10 }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "node \"$HOME/.claude/hooks/recall.js\"", "timeout": 10 }] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Bash|PowerShell|Edit|Write|NotebookEdit", "hooks": [{ "type": "command", "command": "node \"$HOME/.claude/hooks/reminders.js\"", "timeout": 10 }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Bash|PowerShell|Edit|Write|NotebookEdit", "hooks": [{ "type": "command", "command": "node \"$HOME/.claude/hooks/worklog.js\" log", "timeout": 10 }] },
+      { "matcher": "Edit|Write", "hooks": [{ "type": "command", "command": "node \"$HOME/.claude/hooks/check-edit.js\"", "timeout": 60 }] }
+    ],
+    "PostToolUseFailure": [
+      { "hooks": [{ "type": "command", "command": "node \"$HOME/.claude/hooks/fail-alarm.js\"", "timeout": 10 }] },
+      { "matcher": "Bash|PowerShell|Edit|Write|NotebookEdit", "hooks": [{ "type": "command", "command": "node \"$HOME/.claude/hooks/worklog.js\" log", "timeout": 10 }] }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "node \"$HOME/.claude/hooks/session-cost.js\"", "timeout": 60 }] }
+    ]
+  }
+}

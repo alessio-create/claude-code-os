@@ -16,8 +16,10 @@ foreach ($dir in 'agents', 'skills', 'lessons', 'hooks') {
 $hook = (Join-Path $dst 'hooks\memory-distill.ps1') -replace '\\', '/'
 Write-Host @"
 
-Done. Two manual steps:
+Done. Three manual steps:
 1. Copy CLAUDE.md.example to $dst\CLAUDE.md (or merge it into yours).
-2. Turn on the memory hook: add this to $dst\settings.json under "hooks":
+2. Turn on the hooks you want: copy their entries from $dst\hooks\settings.example.json
+   into the "hooks" section of $dst\settings.json. Nothing runs until you do.
+3. Turn on the memory hook: add this to $dst\settings.json under "hooks":
    "SessionEnd": [{ "hooks": [{ "type": "command", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File $hook", "timeout": 15 }] }]
 "@

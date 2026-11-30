@@ -4,7 +4,7 @@ set -e
 src=$(cd "$(dirname "$0")" && pwd)
 dst="$HOME/.claude"
 
-for dir in agents skills lessons; do
+for dir in agents skills lessons hooks; do
   (cd "$src" && find "$dir" -type f) | while read -r f; do
     if [ -e "$dst/$f" ]; then echo "skip   $dst/$f (exists)"; continue; fi
     mkdir -p "$(dirname "$dst/$f")"
@@ -14,5 +14,8 @@ for dir in agents skills lessons; do
 done
 
 echo
-echo "Done. Copy CLAUDE.md.example to $dst/CLAUDE.md (or merge it into yours)."
+echo "Done. Two manual steps:"
+echo "1. Copy CLAUDE.md.example to $dst/CLAUDE.md (or merge it into yours)."
+echo "2. Turn on the hooks you want: copy their entries from $dst/hooks/settings.example.json"
+echo "   into the \"hooks\" section of $dst/settings.json. Nothing runs until you do."
 echo "The memory hook (hooks/memory-distill.ps1) is Windows PowerShell only for now."
